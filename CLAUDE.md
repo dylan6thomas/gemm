@@ -43,4 +43,4 @@ Keep the scaffolding simple and readable. Adding a new kernel step should only m
 - `ncu` fails with ERR_NVGPUCTRPERM (no access to performance counters; needs an admin). `nsys` works. Until that's resolved, use roofline reasoning from the harness numbers instead of Nsight Compute metrics.
 - Claude can't see the user's terminal. The user saves output to `results/` with `tee` (the project dir is on a shared filesystem), and Claude reads it there.
 - `cmake` is available.
-- Not a git repository yet.
+- Git repository (the user commits each step). Don't commit unless asked.
