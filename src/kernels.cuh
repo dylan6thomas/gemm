@@ -1,0 +1,25 @@
+#pragma once
+
+#include "common.cuh"
+
+// To add a step: include its file here and add one line to kKernels below.
+#include "kernels/01_naive.cuh"
+#include "kernels/02_coalesced.cuh"
+#include "kernels/03_shared.cuh"
+#include "kernels/04_1d_blocktile.cuh"
+#include "kernels/05_2d_blocktile.cuh"
+#include "kernels/06_vectorized.cuh"
+
+struct KernelEntry {
+  const char* name;
+  GemmLaunchFn launch;
+};
+
+inline const KernelEntry kKernels[] = {
+    {"01_naive", naive::launch},
+    {"02_coalesced", coalesced::launch},
+    {"03_shared", shared::launch},
+    {"04_1d_blocktile", blocktile_1d::launch},
+    {"05_2d_blocktile", blocktile_2d::launch},
+    {"06_vectorized", vectorized::launch}
+};

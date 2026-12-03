@@ -1,0 +1,38 @@
+# Build output
+build/
+build-*/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.so
+*.ptx
+*.cubin
+*.fatbin
+
+# Benchmark output and docs (kept local)
+results/*
+docs/*
+!docs/description.md
+!results/*.csv
+
+# Profiler output (nsys / ncu)
+profiles/
+*.nsys-rep
+*.qdrep
+*.ncu-rep
+*.sqlite
+
+# Slurm logs
+slurm-*.out
+
+# Python (plotting scripts)
+__pycache__/
+*.pyc
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
