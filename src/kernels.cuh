@@ -9,6 +9,7 @@
 #include "kernels/04_1d_blocktile.cuh"
 #include "kernels/05_2d_blocktile.cuh"
 #include "kernels/06_vectorized.cuh"
+#include "kernels/07_double_buffer.cuh"
 
 struct KernelEntry {
   const char* name;
@@ -21,5 +22,6 @@ inline const KernelEntry kKernels[] = {
     {"03_shared", shared::launch},
     {"04_1d_blocktile", blocktile_1d::launch},
     {"05_2d_blocktile", blocktile_2d::launch},
-    {"06_vectorized", vectorized::launch}
+    {"06_vectorized", vectorized::launch},
+    {"07_double_buffer", double_buffer::launch}
 };
