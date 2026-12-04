@@ -10,6 +10,9 @@
 #include "kernels/05_2d_blocktile.cuh"
 #include "kernels/06_vectorized.cuh"
 #include "kernels/07_double_buffer.cuh"
+#include "kernels/08_warptile.cuh"
+#include "kernels/09_autotune.cuh"
+#include "kernels/09_dispatch.cuh"
 
 struct KernelEntry {
   const char* name;
@@ -23,5 +26,8 @@ inline const KernelEntry kKernels[] = {
     {"04_1d_blocktile", blocktile_1d::launch},
     {"05_2d_blocktile", blocktile_2d::launch},
     {"06_vectorized", vectorized::launch},
-    {"07_double_buffer", double_buffer::launch}
+    {"07_double_buffer", double_buffer::launch},
+    {"08_warptile", warptile::launch},
+    {"09_autotune_128", autotune::launch<128, 128, 8, 8, 8, 32, 64>},
+    {"09_autotuned", autotune::launch_best},
 };

@@ -21,3 +21,8 @@ add_executable(gemm src/main.cu)
 target_link_libraries(gemm PRIVATE CUDA::cublas)
 # -lineinfo lets Nsight Compute map metrics back to your source lines.
 target_compile_options(gemm PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-lineinfo>)
+
+# Step 7 tuner: sweeps the configurations listed in src/autotune.cu.
+add_executable(gemm_autotune src/autotune.cu)
+target_link_libraries(gemm_autotune PRIVATE CUDA::cublas)
+target_compile_options(gemm_autotune PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-lineinfo>)
